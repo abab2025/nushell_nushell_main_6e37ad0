@@ -1,12 +1,14 @@
 use crate::GStat;
-use nu_plugin::{
-    EngineInterface, EvaluatedCall, LabeledError, Plugin, PluginCommand, SimplePluginCommand,
-};
-use nu_protocol::{Category, PluginSignature, Spanned, SyntaxShape, Value};
+use nu_plugin::{EngineInterface, EvaluatedCall, Plugin, PluginCommand, SimplePluginCommand};
+use nu_protocol::{Category, LabeledError, Signature, Spanned, SyntaxShape, Value};
 
 pub struct GStatPlugin;
 
 impl Plugin for GStatPlugin {
+    fn version(&self) -> String {
+        env!("CARGO_PKG_VERSION").into()
+    }
+
     fn commands(&self) -> Vec<Box<dyn PluginCommand<Plugin = Self>>> {
         vec![Box::new(GStat)]
     }
@@ -15,9 +17,17 @@ impl Plugin for GStatPlugin {
 impl SimplePluginCommand for GStat {
     type Plugin = GStatPlugin;
 
-    fn signature(&self) -> PluginSignature {
-        PluginSignature::build("gstat")
-            .usage("Get the git status of a repo")
+    fn name(&self) -> &str {
+        "gstat"
+    }
+
+    fn description(&self) -> &str {
+        "Get the git status of a repo"
+    }
+
+    fn signature(&self) -> Signature {
+        Signature::build(PluginCommand::name(self))
+            .switch("no-tag", "Disable git tag resolving", None)
             .optional("path", SyntaxShape::Filepath, "path to repo")
             .category(Category::Custom("prompt".to_string()))
     }
@@ -32,6 +42,8 @@ impl SimplePluginCommand for GStat {
         let repo_path: Option<Spanned<String>> = call.opt(0)?;
         // eprintln!("input value: {:#?}", &input);
         let current_dir = engine.get_current_dir()?;
-        self.gstat(input, &current_dir, repo_path, call.head)
+        let disable_tag = call.has_flag("no-tag")?;
+
+        self.gstat(input, &current_dir, repo_path, !disable_tag, call.head)
     }
 }
