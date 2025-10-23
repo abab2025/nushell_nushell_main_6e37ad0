@@ -1,13 +1,14 @@
-use crate::inc::SemVerAction;
-use crate::Inc;
-use nu_plugin::{
-    EngineInterface, EvaluatedCall, LabeledError, Plugin, PluginCommand, SimplePluginCommand,
-};
-use nu_protocol::{ast::CellPath, PluginSignature, SyntaxShape, Value};
+use crate::{Inc, inc::SemVerAction};
+use nu_plugin::{EngineInterface, EvaluatedCall, Plugin, PluginCommand, SimplePluginCommand};
+use nu_protocol::{LabeledError, Signature, SyntaxShape, Value, ast::CellPath};
 
 pub struct IncPlugin;
 
 impl Plugin for IncPlugin {
+    fn version(&self) -> String {
+        env!("CARGO_PKG_VERSION").into()
+    }
+
     fn commands(&self) -> Vec<Box<dyn PluginCommand<Plugin = Self>>> {
         vec![Box::new(Inc::new())]
     }
@@ -16,9 +17,16 @@ impl Plugin for IncPlugin {
 impl SimplePluginCommand for Inc {
     type Plugin = IncPlugin;
 
-    fn signature(&self) -> PluginSignature {
-        PluginSignature::build("inc")
-            .usage("Increment a value or version. Optionally use the column of a table.")
+    fn name(&self) -> &str {
+        "inc"
+    }
+
+    fn description(&self) -> &str {
+        "Increment a value or version. Optionally use the column of a table."
+    }
+
+    fn signature(&self) -> Signature {
+        Signature::build(PluginCommand::name(self))
             .optional("cell_path", SyntaxShape::CellPath, "cell path to update")
             .switch(
                 "major",
