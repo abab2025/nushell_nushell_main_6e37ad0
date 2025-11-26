@@ -2017,9 +2017,18 @@ dependencies = [
 
 [[package]]
 name = "itertools"
-version = "0.12.0"
+version = "0.12.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25db6b064527c5d482d0423354fcd07a89a2dfe07b67892e62411946db7f07b0"
+checksum = "ba291022dbbd398a455acf126c1e341954079855bc60dfdda641363bd6922569"
+dependencies = [
+ "either",
+]
+
+[[package]]
+name = "itertools"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b192c782037fadd9cfa75548310488aabdbf3d2da73885b31bd0abd03351285"
 dependencies = [
  "either",
 ]
@@ -2803,7 +2812,7 @@ version = "0.91.1"
 dependencies = [
  "fancy-regex",
  "heck",
- "itertools 0.12.0",
+ "itertools 0.14.0",
  "nu-ansi-term",
  "nu-cmd-base",
  "nu-cmd-lang",
@@ -2826,7 +2835,7 @@ dependencies = [
 name = "nu-cmd-lang"
 version = "0.91.1"
 dependencies = [
- "itertools 0.12.0",
+ "itertools 0.14.0",
  "nu-engine",
  "nu-parser",
  "nu-protocol",
@@ -2874,7 +2883,7 @@ dependencies = [
  "human-date-parser",
  "indexmap",
  "indicatif",
- "itertools 0.12.0",
+ "itertools 0.14.0",
  "libc",
  "log",
  "lscolors",
@@ -3023,7 +3032,7 @@ version = "0.91.1"
 dependencies = [
  "bytesize",
  "chrono",
- "itertools 0.12.0",
+ "itertools 0.14.0",
  "log",
  "nu-engine",
  "nu-path",
@@ -4451,7 +4460,7 @@ dependencies = [
  "compact_str",
  "crossterm",
  "indoc",
- "itertools 0.12.0",
+ "itertools 0.12.1",
  "lru",
  "paste",
  "stability",
@@ -4509,7 +4518,7 @@ dependencies = [
  "chrono",
  "crossterm",
  "fd-lock",
- "itertools 0.12.0",
+ "itertools 0.12.1",
  "nu-ansi-term",
  "rusqlite",
  "serde",
