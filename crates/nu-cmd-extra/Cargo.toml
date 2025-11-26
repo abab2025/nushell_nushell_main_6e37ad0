@@ -24,7 +24,7 @@ heck = "0.4.1"
 num-traits = "0.2"
 nu-ansi-term = { workspace = true }
 fancy-regex = { workspace = true }
-rust-embed = "8.2.0"
+rust-embed = "8.9.0"
 serde = "1.0.164"
 nu-pretty-hex = { version = "0.91.1", path = "../nu-pretty-hex" }
 nu-json = { version = "0.91.1", path = "../nu-json" }
