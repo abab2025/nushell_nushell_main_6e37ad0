@@ -30,7 +30,7 @@ nu-pretty-hex = { version = "0.91.1", path = "../nu-pretty-hex" }
 nu-json = { version = "0.91.1", path = "../nu-json" }
 serde_urlencoded = "0.7.1"
 v_htmlescape = "0.15.0"
-itertools = "0.12"
+itertools = "0.14"
 
 [features]
 extra = ["default"]
